@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"/>
+<meta name="theme-color" content="#faf7f2"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<title>filippprodjects — Цветы</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#faf7f2;
+  --sand:#f0ebe0;
+  --dust:#e2d9cc;
+  --bark:#3d2c1e;
+  --bark-light:#6b5242;
+  --moss:#4a5c42;
+  --rose:#c97a7a;
+  --blush:#f2ddd0;
+  --gold:#b8933f;
+  --white:#ffffff;
+  --font-display:'Cormorant Garamond',serif;
+  --font-body:'DM Sans',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --ease-out:cubic-bezier(0,0,.2,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bot:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px);
+  --safe-r:env(safe-area-inset-right,0px);
+  --radius-card:22px;
+  --shadow-card:0 2px 20px rgba(61,44,30,.09),0 1px 4px rgba(61,44,30,.05);
+  --shadow-lift:0 16px 48px rgba(61,44,30,.16),0 4px 12px rgba(61,44,30,.08);
+}
+html{height:100%;height:-webkit-fill-available}
+body{
+  height:100%;height:-webkit-fill-available;
+  overflow:hidden;background:var(--cream);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+
+/* ─── SCREENS ─────────────────────────────────────────── */
+.screen{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  opacity:0;pointer-events:none;
+  will-change:opacity,transform;
+  transition:opacity .45s var(--ease-out),transform .45s var(--ease-out);
+  transform:translateY(22px) scale(.99);
+  background:var(--cream);
+  padding-left:var(--safe-l);
+  padding-right:var(--safe-r);
+}
+.screen.active{
+  opacity:1;pointer-events:all;
+  transform:translateY(0) scale(1);
+}
+.screen.exit{
+  opacity:0;
+  transform:translateY(-14px) scale(.985);
+  transition:opacity .35s var(--ease),transform .35s var(--ease);
+}
+
+/* ─── SCREEN 1: HERO ──────────────────────────────────── */
+#s1{justify-content:flex-end;min-height:100svh}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 90% 55% at 65% 15%, rgba(201,122,122,.22) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 70% at 15% 75%, rgba(74,92,66,.14) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 50% at 85% 80%, rgba(184,147,63,.1) 0%, transparent 60%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, #f7f1e8 0%, var(--cream) 100%);
+}
+.hero-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1490750967868-88df5691cc09?w=900&q=85&fit=crop&crop=center') center/cover;
+  opacity:.26;
+  mix-blend-mode:multiply;
+  transform:scale(1.03);
+  animation:heroImgDrift 18s ease-in-out infinite alternate;
+}
+@keyframes heroImgDrift{
+  from{transform:scale(1.03) translateX(0)}
+  to{transform:scale(1.08) translateX(-12px)}
+}
+.hero-noise{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:.45;pointer-events:none;
+}
+/* premium vignette */
+.hero-vignette{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 120% 100% at 50% 100%, rgba(61,44,30,.18) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 28px calc(48px + var(--safe-bot));
+  animation:heroContentIn .9s var(--ease-out) both;
+}
+@keyframes heroContentIn{
+  from{opacity:0;transform:translateY(28px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hero-label{
+  font-family:var(--font-body);font-size:10px;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--bark-light);margin-bottom:18px;
+  display:flex;align-items:center;gap:8px;
+  animation:heroContentIn .9s .1s var(--ease-out) both;
+}
+.hero-label::before{content:'';display:block;width:24px;height:1px;background:var(--bark-light)}
+.hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(40px,11vw,54px);
+  font-weight:300;line-height:1.1;color:var(--bark);
+  margin-bottom:14px;
+  animation:heroContentIn .9s .15s var(--ease-out) both;
+}
+.hero-title em{font-style:italic;color:var(--rose)}
+.hero-sub{
+  font-size:14px;font-weight:300;color:var(--bark-light);
+  line-height:1.65;margin-bottom:36px;max-width:260px;
+  animation:heroContentIn .9s .22s var(--ease-out) both;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--bark);color:var(--cream);
+  font-family:var(--font-body);font-size:14px;font-weight:500;
+  letter-spacing:.04em;
+  padding:17px 32px;border-radius:100px;border:none;cursor:pointer;
+  transition:transform .3s var(--ease-spring),box-shadow .3s var(--ease),background .2s;
+  box-shadow:0 8px 40px rgba(61,44,30,.28),0 2px 8px rgba(61,44,30,.16);
+  min-height:54px;
+  animation:heroContentIn .9s .3s var(--ease-out) both;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn-primary:active{
+  transform:scale(.95);
+  box-shadow:0 4px 16px rgba(61,44,30,.2);
+}
+.btn-primary svg{transition:transform .3s var(--ease-spring)}
+.btn-primary:hover svg{transform:translateX(4px)}
+.hero-scroll-hint{
+  position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+  font-size:10px;color:var(--bark-light);opacity:.5;letter-spacing:.1em;
+}
+
+/* floaters */
+.floater{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,122,122,.15),transparent 70%);
+  animation:float 9s ease-in-out infinite;pointer-events:none;
+  will-change:transform;
+}
+.floater:nth-child(1){width:320px;height:320px;top:-80px;right:-100px;animation-delay:0s}
+.floater:nth-child(2){width:200px;height:200px;top:28%;left:-70px;animation-delay:-3.5s;
+  background:radial-gradient(circle,rgba(74,92,66,.12),transparent 70%)}
+.floater:nth-child(3){width:140px;height:140px;bottom:22%;right:8%;animation-delay:-6s;
+  background:radial-gradient(circle,rgba(184,147,63,.12),transparent 70%)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+
+/* ─── SCREEN 2: MOOD ──────────────────────────────────── */
+#s2{padding:0}
+.mood-header{
+  padding:calc(16px + var(--safe-top)) 24px 0;
+  position:relative;z-index:1;
+  flex-shrink:0;
+}
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:none;border:none;cursor:pointer;
+  font-family:var(--font-body);font-size:12px;
+  color:var(--bark-light);letter-spacing:.06em;
+  padding:10px 0;margin-bottom:24px;
+  transition:opacity .2s;
+  min-height:44px;
+}
+.back-btn:active{opacity:.45}
+.back-btn svg{transition:transform .25s var(--ease-spring)}
+.back-btn:hover svg{transform:translateX(-3px)}
+.section-label{
+  font-family:var(--font-body);font-size:10px;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--bark-light);
+  margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.section-label::before{content:'';display:block;width:16px;height:1px;background:var(--bark-light)}
+.section-title{
+  font-family:var(--font-display);font-size:30px;font-weight:300;
+  line-height:1.2;color:var(--bark);margin-bottom:5px;
+}
+.section-title em{font-style:italic;color:var(--rose)}
+.section-sub{font-size:13px;color:var(--bark-light);font-weight:300;line-height:1.55;margin-bottom:2px}
+
+.mood-grid{
+  padding:20px 16px calc(24px + var(--safe-bot));
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;flex:1;
+}
+.mood-card{
+  position:relative;border-radius:var(--radius-card);overflow:hidden;
+  aspect-ratio:.82;cursor:pointer;
+  transition:transform .35s var(--ease-spring),box-shadow .35s var(--ease);
+  box-shadow:var(--shadow-card);
+  will-change:transform;
+}
+.mood-card:active{
+  transform:scale(.93) !important;
+  box-shadow:0 2px 10px rgba(61,44,30,.1);
+}
+.mood-card.selected{
+  box-shadow:0 0 0 2.5px var(--bark),var(--shadow-lift);
+}
+.mood-bg{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  transition:transform .6s var(--ease);
+}
+.mood-card:hover .mood-bg{transform:scale(1.05)}
+.mood-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(165deg,rgba(0,0,0,.02) 0%,rgba(20,12,6,.62) 100%);
+}
+.mood-content{
+  position:absolute;bottom:0;left:0;right:0;padding:14px 16px;
+  display:flex;flex-direction:column;gap:3px;
+}
+.mood-emoji{font-size:18px;line-height:1;margin-bottom:2px}
+.mood-name{
+  font-family:var(--font-display);font-size:21px;font-weight:400;
+  color:#fff;line-height:1.1;letter-spacing:-.01em;
+}
+.mood-desc{font-size:11px;color:rgba(255,255,255,.65);font-weight:300}
+.mood-check{
+  position:absolute;top:12px;right:12px;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--bark);
+  backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:scale(0) rotate(-45deg);
+  transition:opacity .3s,transform .4s var(--ease-spring);
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+.mood-card.selected .mood-check{opacity:1;transform:scale(1) rotate(0deg)}
+
+/* ─── SCREEN 3: CATALOG ───────────────────────────────── */
+#s3{padding-bottom:0}
+.cat-header{
+  padding:calc(16px + var(--safe-top)) 24px 0;
+  flex-shrink:0;
+}
+.bouquet-grid{
+  padding:20px 16px calc(28px + var(--safe-bot));
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.bouquet-card{
+  border-radius:var(--radius-card);overflow:hidden;cursor:pointer;
+  background:var(--white);
+  box-shadow:var(--shadow-card);
+  transition:transform .35s var(--ease-spring),box-shadow .35s var(--ease);
+  opacity:0;
+  transform:translateY(16px);
+  animation:cardIn .5s var(--ease-out) forwards;
+  will-change:transform,opacity;
+}
+@keyframes cardIn{
+  to{opacity:1;transform:translateY(0)}
+}
+.bouquet-card:nth-child(1){animation-delay:.04s}
+.bouquet-card:nth-child(2){animation-delay:.1s}
+.bouquet-card:nth-child(3){animation-delay:.16s}
+.bouquet-card:nth-child(4){animation-delay:.22s}
+.bouquet-card:active{
+  transform:scale(.95) !important;
+  box-shadow:0 2px 10px rgba(61,44,30,.08);
+}
+.bouquet-card:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow-lift);
+}
+.bouquet-img{
+  width:100%;aspect-ratio:.88;background-size:cover;background-position:center;
+  transition:transform .55s var(--ease);
+  position:relative;overflow:hidden;
+}
+.bouquet-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 55%,rgba(61,44,30,.12) 100%);
+}
+.bouquet-card:hover .bouquet-img{transform:scale(1.04)}
+.bouquet-info{padding:11px 13px 14px}
+.bouquet-name{
+  font-family:var(--font-display);font-size:16px;font-style:italic;
+  color:var(--bark);line-height:1.2;margin-bottom:3px;
+}
+.bouquet-mood{
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--bark-light);font-weight:400;margin-bottom:9px;opacity:.8;
+}
+.bouquet-footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.bouquet-price{
+  font-family:var(--font-body);font-size:14px;font-weight:500;color:var(--bark);
+  white-space:nowrap;
+}
+.bouquet-tag{
+  font-size:10px;background:var(--sand);color:var(--bark-light);
+  padding:3px 9px;border-radius:20px;white-space:nowrap;
+  max-width:90px;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* ─── SCREEN 4: DETAIL ────────────────────────────────── */
+#s4{padding:0;background:var(--white)}
+.detail-img-wrap{
+  position:relative;
+  height:56svh;height:56vh;
+  min-height:280px;max-height:380px;
+  overflow:hidden;flex-shrink:0;
+}
+.detail-img{
+  width:100%;height:100%;background-size:cover;background-position:center;
+  transition:transform .6s var(--ease);
+  will-change:transform;
+}
+.detail-img-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom,rgba(0,0,0,.1) 0%,transparent 35%,rgba(250,247,242,.98) 100%),
+    linear-gradient(to right,rgba(0,0,0,.04),transparent 50%);
+}
+.detail-back{
+  position:absolute;
+  top:calc(16px + var(--safe-top));
+  left:20px;z-index:3;
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 16px rgba(0,0,0,.14);
+  transition:transform .25s var(--ease-spring),background .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.detail-back:active{transform:scale(.88)}
+.detail-body{
+  padding:20px 24px calc(32px + var(--safe-bot));
+  background:var(--white);position:relative;z-index:2;
+  flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.detail-mood-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--sand);color:var(--bark-light);
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 13px;border-radius:20px;margin-bottom:14px;font-weight:400;
+}
+.detail-title{
+  font-family:var(--font-display);
+  font-size:clamp(32px,9vw,42px);
+  font-weight:300;color:var(--bark);line-height:1.08;margin-bottom:10px;
+}
+.detail-title em{font-style:italic;color:var(--rose)}
+.detail-price-row{
+  display:flex;align-items:baseline;gap:10px;margin-bottom:18px;
+}
+.detail-price{
+  font-size:26px;font-weight:500;color:var(--bark);letter-spacing:-.02em;
+}
+.detail-price-note{font-size:12px;color:var(--bark-light);font-weight:300}
+.detail-divider{height:1px;background:var(--sand);margin:18px 0}
+.detail-desc{
+  font-size:14px;color:var(--bark-light);line-height:1.78;font-weight:300;
+  margin-bottom:24px;
+}
+.detail-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.detail-tag{
+  font-size:11px;background:var(--sand);color:var(--bark);
+  padding:5px 13px;border-radius:20px;
+}
+.btn-order{
+  width:100%;padding:18px;background:var(--bark);color:var(--cream);
+  border:none;border-radius:18px;
+  font-family:var(--font-body);font-size:14px;font-weight:500;
+  letter-spacing:.04em;cursor:pointer;
+  transition:transform .3s var(--ease-spring),box-shadow .3s var(--ease),background .25s;
+  box-shadow:0 8px 32px rgba(61,44,30,.26),0 2px 8px rgba(61,44,30,.12);
+  min-height:56px;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn-order:active{
+  transform:scale(.97);
+  box-shadow:0 4px 16px rgba(61,44,30,.2);
+}
+
+/* brand watermark */
+.brand-mark{
+  position:fixed;
+  top:calc(14px + var(--safe-top));
+  left:50%;transform:translateX(-50%);
+  font-family:var(--font-display);font-size:12px;font-weight:300;
+  letter-spacing:.22em;color:var(--bark);text-transform:lowercase;
+  z-index:100;opacity:.55;pointer-events:none;
+  white-space:nowrap;
+}
+
+/* toast */
+.toast{
+  position:fixed;
+  bottom:calc(28px + var(--safe-bot));
+  left:50%;transform:translateX(-50%) translateY(16px);
+  background:var(--bark);color:var(--cream);
+  font-size:13px;padding:13px 24px;border-radius:100px;
+  white-space:nowrap;opacity:0;
+  transition:opacity .35s var(--ease-out),transform .35s var(--ease-spring);
+  z-index:1000;pointer-events:none;
+  box-shadow:0 8px 32px rgba(61,44,30,.3);
+  letter-spacing:.02em;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="brand-mark">filippprodjects</div>
+<div class="toast" id="toast">Добавлено в избранное ✦</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SCREEN 1 — HERO                               -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="screen active" id="s1">
+  <div class="hero-bg"></div>
+  <div class="hero-img"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-vignette"></div>
+  <div class="floater"></div>
+  <div class="floater"></div>
+  <div class="floater"></div>
+  <div class="hero-content">
+    <div class="hero-label">filippprodjects studio</div>
+    <h1 class="hero-title">Цветы, которые<br>передают <em>эмоции</em></h1>
+    <p class="hero-sub">Новый способ выбирать букеты — через чувства, а не каталог</p>
+    <button class="btn-primary" onclick="go('s2')">
+      Начать
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SCREEN 2 — MOOD                               -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="screen" id="s2">
+  <div class="mood-header">
+    <button class="back-btn" onclick="go('s1')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Назад
+    </button>
+    <div class="section-label">настроение</div>
+    <h2 class="section-title">Что вы<br>чувствуете <em>сейчас?</em></h2>
+    <p class="section-sub">Выберите — и мы покажем букеты под ваше состояние</p>
+  </div>
+  <div class="mood-grid">
+    <div class="mood-card" data-mood="love" onclick="selectMood(this,'love')">
+      <div class="mood-bg" style="background-image:url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=500&q=85&fit=crop&crop=center')"></div>
+      <div class="mood-overlay"></div>
+      <div class="mood-content">
+        <span class="mood-emoji">💖</span>
+        <span class="mood-name">Любовь</span>
+        <span class="mood-desc">Глубокое тепло</span>
+      </div>
+      <div class="mood-check">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#faf7f2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="mood-card" data-mood="calm" onclick="selectMood(this,'calm')">
+      <div class="mood-bg" style="background-image:url('https://images.unsplash.com/photo-1548386501-32da21bc7c74?w=500&q=85&fit=crop&crop=center')"></div>
+      <div class="mood-overlay"></div>
+      <div class="mood-content">
+        <span class="mood-emoji">🌿</span>
+        <span class="mood-name">Спокойствие</span>
+        <span class="mood-desc">Тихая гармония</span>
+      </div>
+      <div class="mood-check">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#faf7f2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="mood-card" data-mood="tender" onclick="selectMood(this,'tender')">
+      <div class="mood-bg" style="background-image:url('https://images.unsplash.com/photo-1490750967868-88df5691cc09?w=500&q=85&fit=crop&crop=center')"></div>
+      <div class="mood-overlay"></div>
+      <div class="mood-content">
+        <span class="mood-emoji">🌸</span>
+        <span class="mood-name">Нежность</span>
+        <span class="mood-desc">Лёгкость момента</span>
+      </div>
+      <div class="mood-check">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#faf7f2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="mood-card" data-mood="passion" onclick="selectMood(this,'passion')">
+      <div class="mood-bg" style="background-image:url('https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=500&q=85&fit=crop&crop=center')"></div>
+      <div class="mood-overlay"></div>
+      <div class="mood-content">
+        <span class="mood-emoji">🔥</span>
+        <span class="mood-name">Страсть</span>
+        <span class="mood-desc">Яркая энергия</span>
+      </div>
+      <div class="mood-check">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#faf7f2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SCREEN 3 — CATALOG                            -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="screen" id="s3">
+  <div class="cat-header">
+    <button class="back-btn" onclick="go('s2')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Настроение
+    </button>
+    <div class="section-label" id="cat-mood-label">коллекция · любовь</div>
+    <h2 class="section-title">Для вас<br><em id="cat-mood-title">подобрано</em></h2>
+  </div>
+  <div class="bouquet-grid" id="bouquet-grid"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SCREEN 4 — DETAIL                             -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="screen" id="s4">
+  <div class="detail-img-wrap">
+    <div class="detail-img" id="detail-img"></div>
+    <div class="detail-img-overlay"></div>
+    <button class="detail-back" onclick="go('s3')">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <path d="M14 9H4M8 5L4 9l4 4" stroke="#3d2c1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="detail-body">
+    <div class="detail-mood-badge" id="detail-badge">💖 Любовь</div>
+    <h2 class="detail-title" id="detail-title">Утренний <em>свет</em></h2>
+    <div class="detail-price-row">
+      <span class="detail-price" id="detail-price">4 900 ₸</span>
+      <span class="detail-price-note">доставка включена</span>
+    </div>
+    <div class="detail-divider"></div>
+    <p class="detail-desc" id="detail-desc">Описание букета</p>
+    <div class="detail-tags" id="detail-tags"></div>
+    <button class="btn-order" onclick="orderNow()">Заказать этот букет</button>
+  </div>
+</section>
+
+<script>
+// ─── DATA ──────────────────────────────────────────────────────────────
+const BOUQUETS = [
+  {
+    id:1, mood:'love',
+    name:'Утренний свет',
+    moodLabel:'💖 Любовь',
+    price:'4 900 ₸',
+    // нежные розово-белые розы — утро, свет, тепло
+    img:'https://images.unsplash.com/photo-1562690868-60bbe7293e94?w=700&q=85&fit=crop&crop=center',
+    desc:'Нежный букет, в котором утреннее солнце встречается с розовой дымкой. Он говорит о том, что невозможно передать словами — тихой радости быть рядом.',
+    tags:['Розы','Эустома','Белый + розовый','Деликатный']
+  },
+  {
+    id:2, mood:'love',
+    name:'Письмо без слов',
+    moodLabel:'💖 Любовь',
+    price:'6 200 ₸',
+    // глубокие красные розы — классика любви
+    img:'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=700&q=85&fit=crop&crop=center',
+    desc:'Глубокий, бархатный букет — как письмо, которое не нужно читать. Только чувствовать.',
+    tags:['Красные розы','Бордовый','Классика','Страсть']
+  },
+  {
+    id:3, mood:'calm',
+    name:'Белая тишина',
+    moodLabel:'🌿 Спокойствие',
+    price:'3 800 ₸',
+    // чисто белые цветы на светлом фоне — минимализм, тишина
+    img:'https://images.unsplash.com/photo-1548386501-32da21bc7c74?w=700&q=85&fit=crop&crop=center',
+    desc:'Чистота, которая успокаивает. Этот букет создан для тех моментов, когда важна тишина внутри.',
+    tags:['Хризантемы','Белый','Минимализм','Дзен']
+  },
+  {
+    id:4, mood:'calm',
+    name:'Зелёный breath',
+    moodLabel:'🌿 Спокойствие',
+    price:'3 200 ₸',
+    // живая зелень, эвкалипт — свежесть, спокойствие
+    img:'https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=700&q=85&fit=crop&crop=center',
+    desc:'Живая зелень, как первый глоток утреннего воздуха. Возвращает к себе.',
+    tags:['Эвкалипт','Папоротник','Зелёный','Свежесть']
+  },
+  {
+    id:5, mood:'tender',
+    name:'Облачный день',
+    moodLabel:'🌸 Нежность',
+    price:'4 400 ₸',
+    // пастельные пионы — мягкость, нежность
+    img:'https://images.unsplash.com/photo-1490750967868-88df5691cc09?w=700&q=85&fit=crop&crop=center',
+    desc:'Лёгкий, как облако. Нежный, как воспоминание о первой весне.',
+    tags:['Пионы','Пастель','Розовый','Романтика']
+  },
+  {
+    id:6, mood:'tender',
+    name:'Первая встреча',
+    moodLabel:'🌸 Нежность',
+    price:'5 100 ₸',
+    // нежные тюльпаны и ранункулюс — весна, акварель
+    img:'https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=700&q=85&fit=crop&crop=center',
+    desc:'Смешение нежных оттенков, будто акварель. Для тех моментов, которые остаются навсегда.',
+    tags:['Тюльпаны','Ранункул','Пастель','Весна']
+  },
+  {
+    id:7, mood:'passion',
+    name:'Красный кодекс',
+    moodLabel:'🔥 Страсть',
+    price:'7 800 ₸',
+    // насыщенные алые розы — страсть, смелость
+    img:'https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=700&q=85&fit=crop&crop=center',
+    desc:'Ярко. Смело. Без сомнений. Для тех, кто умеет любить по-настоящему.',
+    tags:['Красные розы','Алый','Премиум','Драма']
+  },
+  {
+    id:8, mood:'passion',
+    name:'Тропическая ночь',
+    moodLabel:'🔥 Страсть',
+    price:'6 500 ₸',
+    // орхидеи + экзотика — глубина, ночь, страсть
+    img:'https://images.unsplash.com/photo-1487530811015-780fb5e4b8d5?w=700&q=85&fit=crop&crop=center',
+    desc:'Экзотика и глубина. Этот букет — как незабываемый вечер, о котором думаешь утром.',
+    tags:['Орхидеи','Антуриум','Экзотика','Насыщенный']
+  },
+];
+
+const MOOD_META = {
+  love:    {label:'коллекция · любовь',    title:'любви'},
+  calm:    {label:'коллекция · спокойствие', title:'покоя'},
+  tender:  {label:'коллекция · нежность',  title:'нежности'},
+  passion: {label:'коллекция · страсть',   title:'страсти'},
+};
+
+// ─── TELEGRAM INIT ───────────────────────────────────────────────────────
+if (window.Telegram?.WebApp) {
+  const tg = window.Telegram.WebApp;
+  tg.expand();
+  tg.setHeaderColor('#faf7f2');
+  tg.setBackgroundColor('#faf7f2');
+}
+const haptic = () => window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('light');
+
+let currentMood = 'love';
+let currentScreen = 's1';
+let prevScreen = null;
+function go(id) {
+  const prev = document.getElementById(currentScreen);
+  const next = document.getElementById(id);
+  if (!next || id === currentScreen) return;
+  haptic();
+  // scroll target back to top
+  next.scrollTop = 0;
+
+  prev.classList.add('exit');
+  setTimeout(() => { prev.classList.remove('active','exit') }, 420);
+
+  next.classList.add('active');
+  prevScreen = currentScreen;
+  currentScreen = id;
+}
+
+// ─── MOOD SELECT ─────────────────────────────────────────────────────────
+function selectMood(el, mood) {
+  document.querySelectorAll('.mood-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  currentMood = mood;
+  window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('medium');
+
+  const meta = MOOD_META[mood];
+  document.getElementById('cat-mood-label').textContent = meta.label;
+  document.getElementById('cat-mood-title').textContent = meta.title;
+
+  renderBouquets(mood);
+
+  setTimeout(() => go('s3'), 380);
+}
+
+// ─── RENDER CATALOG ─────────────────────────────────────────────────────
+function renderBouquets(mood) {
+  const grid = document.getElementById('bouquet-grid');
+  const items = BOUQUETS.filter(b => b.mood === mood);
+  grid.innerHTML = items.map(b => `
+    <div class="bouquet-card" onclick="openDetail(${b.id})">
+      <div class="bouquet-img" style="background-image:url('${b.img}')"></div>
+      <div class="bouquet-info">
+        <div class="bouquet-name">${b.name}</div>
+        <div class="bouquet-mood">${b.moodLabel}</div>
+        <div class="bouquet-footer">
+          <span class="bouquet-price">${b.price}</span>
+          <span class="bouquet-tag">${b.tags[0]}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── OPEN DETAIL ────────────────────────────────────────────────────────
+function openDetail(id) {
+  const b = BOUQUETS.find(x => x.id === id);
+  if (!b) return;
+
+  document.getElementById('detail-img').style.backgroundImage = `url('${b.img}')`;
+  document.getElementById('detail-badge').textContent = b.moodLabel;
+  document.getElementById('detail-title').innerHTML = formatTitle(b.name);
+  document.getElementById('detail-price').textContent = b.price;
+  document.getElementById('detail-desc').textContent = b.desc;
+  document.getElementById('detail-tags').innerHTML =
+    b.tags.map(t => `<span class="detail-tag">${t}</span>`).join('');
+
+  go('s4');
+}
+
+function formatTitle(name) {
+  const parts = name.split(' ');
+  if (parts.length >= 2) {
+    return parts.slice(0,-1).join(' ') + ' <em>' + parts.at(-1) + '</em>';
+  }
+  return `<em>${name}</em>`;
+}
+
+// ─── ORDER ──────────────────────────────────────────────────────────────
+function orderNow() {
+  const btn = document.querySelector('.btn-order');
+  window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred('success');
+  btn.textContent = '✓ Заявка принята';
+  btn.style.background = 'var(--moss)';
+  btn.style.boxShadow = '0 8px 32px rgba(74,92,66,.3)';
+  showToast('Свяжемся с вами в WhatsApp 🌿');
+  setTimeout(() => {
+    btn.textContent = 'Заказать этот букет';
+    btn.style.background = '';
+    btn.style.boxShadow = '';
+  }, 3200);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ─── INIT ───────────────────────────────────────────────────────────────
+renderBouquets('love');
+</script>
+</body>
+</html>
